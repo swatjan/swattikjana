@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Swattik Jana — Photographer</title>
+<meta name="description" content="Portfolio of photographer Swattik Jana.">
+<meta name="robots" content="max-image-preview:none">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#fff;--ink:#111;--mute:#7a7a7a;--line:#e4e4e4;--c:4;--font:'Hanken Grotesk','Helvetica Neue',Arial,sans-serif}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--ink);font:400 15px/1.5 var(--font);-webkit-font-smoothing:antialiased;-webkit-touch-callout:none;-webkit-user-select:none;user-select:none}
+a{color:inherit;text-decoration:none}
+button{all:unset;cursor:pointer}
+:focus-visible{outline:2px solid #e0321c;outline-offset:3px}
+
+/* nav sits over the hero, inverts against whatever is behind it */
+nav{position:fixed;top:0;left:0;right:0;z-index:20;display:flex;justify-content:space-between;align-items:center;padding:22px clamp(16px,2.5vw,32px);color:#fff;mix-blend-mode:difference;font-weight:500;font-size:14px}
+nav .links{display:flex;gap:clamp(16px,3vw,36px)}
+nav a[aria-current=page]{border-bottom:1px solid currentColor}
+
+/* hero slideshow */
+.hero{position:relative;height:100vh;height:100svh;background:#111;overflow:hidden;color:#fff}
+.slide{position:absolute;inset:0;background-size:cover;background-position:center;opacity:0;transition:opacity 1.2s ease}
+.slide.on{opacity:1}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(transparent 55%,rgba(0,0,0,.5));pointer-events:none}
+.meta{position:absolute;z-index:2;left:clamp(16px,2.5vw,32px);bottom:clamp(20px,4vw,40px)}
+.meta h2{font:500 clamp(28px,4.4vw,64px)/1.02 var(--font);letter-spacing:-.025em;margin-bottom:10px}
+.meta a{font-size:14px;border-bottom:1px solid #fff;padding-bottom:1px}
+.count{position:absolute;z-index:2;right:clamp(16px,2.5vw,32px);bottom:clamp(20px,4vw,40px);display:flex;gap:14px;font-size:14px}
+.count button{opacity:.5;padding:4px 0}.count button[aria-current=true]{opacity:1;border-bottom:1px solid #fff}
+.cue{position:absolute;z-index:2;left:50%;bottom:22px;transform:translateX(-50%);font-size:12px;opacity:.8}
+
+/* sections */
+section{padding:clamp(28px,4vw,56px) clamp(16px,2.5vw,32px)}
+.bar{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:18px}
+.bar h1{font:500 clamp(24px,3vw,40px)/1.1 var(--font);letter-spacing:-.02em}
+.size{display:flex;gap:16px;font-size:14px}
+.size button{color:var(--mute)}.size button[aria-pressed=true]{color:var(--ink);border-bottom:1px solid var(--ink)}
+.grid{columns:var(--c);column-gap:8px}
+.grid figure{break-inside:avoid;margin:0 0 8px;cursor:pointer;background:#eee;overflow:hidden}
+.grid img{display:block;width:100%;height:auto;pointer-events:none;-webkit-user-drag:none;opacity:0;transition:opacity .5s}
+.grid img.in{opacity:1}
+.grid.S{--c:6}.grid.M{--c:4}.grid.L{--c:2}
+@media(max-width:900px){.grid.S{--c:3}.grid.M{--c:2}.grid.L{--c:1}}
+
+/* projects */
+.plist{display:grid;grid-template-columns:repeat(2,1fr);gap:28px 8px}
+.plist a{display:block}
+.plist .cv{aspect-ratio:3/2;background:#eee center/cover no-repeat;margin-bottom:10px}
+.plist span{color:var(--mute);margin-left:8px;font-size:13px}
+@media(max-width:700px){.plist{grid-template-columns:1fr}}
+
+/* info */
+.info{padding-top:120px;max-width:720px}
+.info p{font-size:clamp(18px,2.2vw,26px);line-height:1.4;letter-spacing:-.01em;margin-bottom:28px}
+.info ul{list-style:none;padding:0}.info li{padding:12px 0;border-top:1px solid var(--line)}
+.info li a{border-bottom:1px solid var(--ink);user-select:text}
+
+.page-top{padding-top:96px}
+.state{padding:120px 0;color:var(--mute);max-width:48ch}
+footer{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;padding:28px clamp(16px,2.5vw,32px) 40px;border-top:1px solid var(--line);font-size:13px;color:var(--mute)}
+footer a:hover{color:var(--ink)}
+
+/* lightbox */
+dialog{border:0;padding:0;margin:0;max-width:none;max-height:none;width:100vw;height:100vh;background:#fff;color:var(--ink)}
+dialog::backdrop{background:#fff}
+.lb{height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;padding:56px 16px 16px}
+.lb canvas{max-width:100%;pointer-events:none}
+.lb p{font-size:13px;color:var(--mute)}
+.lb button{position:fixed;font-size:14px;padding:16px 20px}
+.lb .x{top:0;right:0}.lb .pv{left:0;top:50%}.lb .nx{right:0;top:50%}
+
+/* protection layers */
+.wm{position:fixed;inset:0;z-index:60;pointer-events:none;background-image:var(--wm)}
+body.veil main,body.veil dialog{filter:blur(28px)}
+@media print{body{display:none!important}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<nav>
+  <a id="brand" href="#/"></a>
+  <div class="links">
+    <a href="#/" data-r="home">Overview</a>
+    <a href="#/projects" data-r="projects">Projects</a>
+    <a href="#/info" data-r="info">Info</a>
+  </div>
+</nav>
+<main id="app"></main>
+<footer>
+  <span id="copy"></span>
+  <a href="#top" id="top">Back to top</a>
+  <a id="ig" href="#" target="_blank" rel="noopener"></a>
+</footer>
+<div class="wm" id="wm" aria-hidden="true"></div>
+
+<dialog id="lb" aria-label="Photo viewer">
+  <div class="lb">
+    <button class="x" aria-label="Close">Close</button>
+    <button class="pv" aria-label="Previous photo">Prev</button>
+    <button class="nx" aria-label="Next photo">Next</button>
+    <canvas id="cv"></canvas>
+    <p id="cap"></p>
+  </div>
+</dialog>
+
+<script>
+/* ---------- Edit your details here ---------- */
+const CONFIG = {
+  name: "Swattik Jana",
+  bio: "Documentary photographer based in India. I make long-form photo stories about people and the places that shape them.",
+  email: "you@example.com",
+  instagram: "",                 // your handle without @, e.g. "swattikjana"
+  photosDir: "photos",           // each sub-folder = one project
+  heroSlides: 3,                 // projects shown in the opening slideshow
+  watermark: true,               // faint © text over the page and burned into the full-size viewer
+  veilOnBlur: true,              // blur the page when the window loses focus (deters screen-capture tools)
+  githubUser: "", repo: "", branch: ""   // leave blank on a github.io address
+};
+/* -------------------------------------------- */
+
+const $ = s => document.querySelector(s), app = $('#app');
+const IMG = /\.(jpe?g|png|webp|avif|gif)$/i;
+const pretty = f => decodeURIComponent(f).replace(/\.[^.]+$/,'').replace(/^\d+[-_ ]*/,'').replace(/[-_]+/g,' ').trim().replace(/^./,c=>c.toUpperCase());
+const esc = s => String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const enc = p => p.split('/').map(encodeURIComponent).join('/');
+const store = { get(k){try{return localStorage.getItem(k)}catch(_){return null}}, set(k,v){try{localStorage.setItem(k,v)}catch(_){}} };
+
+let albums = [], shown = [], idx = 0, timer = null, size = store.get('pf-size') || 'M';
+
+/* ---------- data: GitHub folders, falling back to albums.json ---------- */
+function repoInfo(){
+  let {githubUser:u, repo:r, branch:b} = CONFIG, h = location.hostname;
+  if(!u && h.endsWith('.github.io')){ u = h.split('.')[0]; r = location.pathname.split('/')[1] || h; }
+  return {u,r,b};
+}
+const mk = (dir,file,album) => ({src:`${enc(dir)}/${encodeURIComponent(file)}`, title:pretty(file), album});
+async function fromGitHub(){
+  const {u,r,b} = repoInfo(); if(!u||!r) throw 0;
+  const key = `pf:${u}/${r}`, hit = sessionStorage.getItem(key); if(hit) return JSON.parse(hit);
+  const get = async p => { const x = await fetch(`https://api.github.com/repos/${u}/${r}/contents/${p}${b?`?ref=${b}`:''}`); if(!x.ok) throw x.status; return x.json(); };
+  const root = await get(CONFIG.photosDir), out = [];
+  const loose = root.filter(f=>f.type==='file'&&IMG.test(f.name));
+  if(loose.length) out.push({name:'Selected', photos:loose.map(f=>mk(CONFIG.photosDir,f.name,'Selected'))});
+  const dirs = root.filter(f=>f.type==='dir');
+  const lists = await Promise.all(dirs.map(d=>get(`${CONFIG.photosDir}/${d.name}`)));
+  dirs.forEach((d,i)=>{ const n=pretty(d.name), photos=lists[i].filter(f=>f.type==='file'&&IMG.test(f.name)).map(f=>mk(`${CONFIG.photosDir}/${d.name}`,f.name,n)); if(photos.length) out.push({name:n,photos}); });
+  sessionStorage.setItem(key, JSON.stringify(out)); return out;
+}
+async function fromManifest(){
+  const d = await (await fetch('albums.json')).json();
+  return d.albums.map(a=>({name:a.name, photos:a.photos.map(p=>({src:p.src,title:p.title||pretty(p.src.split('/').pop()),album:a.name}))}));
+}
+
+/* ---------- views ---------- */
+const all = () => albums.flatMap(a=>a.photos);
+const sizeBar = () => `<div class="size" role="group" aria-label="Thumbnail size">${['S','M','L'].map(s=>`<button data-s="${s}" aria-pressed="${s===size}">${s}</button>`).join('')}</div>`;
+function gridHTML(list){
+  shown = list;
+  return `<div class="grid ${size}" id="grid">${list.map((p,i)=>`<figure data-i="${i}" tabindex="0" role="button" aria-label="Open ${esc(p.title)}"><img src="${p.src}" alt="${esc(p.title)}" loading="lazy" decoding="async" draggable="false" style="aspect-ratio:3/2"></figure>`).join('')}</div>`;
+}
+function wireGrid(){
+  document.querySelectorAll('#grid img').forEach(im=>{
+    const done=()=>{im.style.aspectRatio='';im.classList.add('in')};
+    im.complete&&im.naturalWidth?done():im.addEventListener('load',done);
+  });
+}
+function hero(){
+  const picks = albums.slice(0,CONFIG.heroSlides);
+  app.insertAdjacentHTML('afterbegin', `<div class="hero">
+    ${picks.map((a,i)=>`<div class="slide${i?'':' on'}" style="background-image:url('${a.photos[0].src}')"></div>`).join('')}
+    <div class="meta"><h2 id="ht"></h2><a id="hl" href="#">View project</a></div>
+    <div class="count">${picks.map((_,i)=>`<button data-h="${i}" aria-label="Slide ${i+1}">${String(i+1).padStart(2,'0')}</button>`).join('')}</div>
+    <div class="cue">Scroll</div></div>`);
+  let n = 0;
+  const go = i => { n=i; document.querySelectorAll('.slide').forEach((s,k)=>s.classList.toggle('on',k===i));
+    document.querySelectorAll('.count button').forEach((b,k)=>b.setAttribute('aria-current',k===i));
+    $('#ht').textContent = picks[i].name; $('#hl').href = '#/project/'+encodeURIComponent(picks[i].name); };
+  go(0);
+  document.querySelector('.count').addEventListener('click',e=>{const b=e.target.closest('button');if(b){go(+b.dataset.h);start()}});
+  const start = () => { clearInterval(timer); if(picks.length>1) timer=setInterval(()=>go((n+1)%picks.length),5500); };
+  start();
+}
+function empty(){ app.innerHTML = `<section class="page-top"><div class="state"><b style="color:var(--ink);font-weight:600">No photos yet.</b><br>Add images to the <code>${esc(CONFIG.photosDir)}/</code> folder of your repository. Each sub-folder becomes a project.</div></section>`; }
+
+function render(){
+  clearInterval(timer);
+  const [page,arg] = location.hash.slice(2).split('/').map(decodeURIComponent);
+  document.querySelectorAll('nav a[data-r]').forEach(a=>a.removeAttribute('aria-current'));
+  const mark = r => document.querySelector(`nav a[data-r=${r}]`)?.setAttribute('aria-current','page');
+  window.scrollTo(0,0);
+  if(!albums.length && page!=='info') return empty();
+
+  if(page==='projects'){ mark('projects'); document.title=`Projects — ${CONFIG.name}`;
+    app.innerHTML = `<section class="page-top"><div class="bar"><h1>Projects</h1></div><div class="plist">${albums.map(a=>`<a href="#/project/${encodeURIComponent(a.name)}"><div class="cv" style="background-image:url('${a.photos[0].src}')"></div>${esc(a.name)}<span>${a.photos.length}</span></a>`).join('')}</div></section>`;
+  } else if(page==='project'){ mark('projects');
+    const a = albums.find(x=>x.name===arg); if(!a){location.hash='#/projects';return}
+    document.title=`${a.name} — ${CONFIG.name}`;
+    app.innerHTML = `<section class="page-top"><div class="bar"><h1>${esc(a.name)}</h1>${sizeBar()}</div>${gridHTML(a.photos)}</section>`; wireGrid();
+  } else if(page==='info'){ mark('info'); document.title=`Info — ${CONFIG.name}`;
+    app.innerHTML = `<section class="info"><p>${esc(CONFIG.bio)}</p><ul><li><a href="mailto:${esc(CONFIG.email)}">${esc(CONFIG.email)}</a></li>${CONFIG.instagram?`<li><a href="https://instagram.com/${esc(CONFIG.instagram)}" target="_blank" rel="noopener">Instagram @${esc(CONFIG.instagram)}</a></li>`:''}</ul></section>`;
+  } else { mark('home'); document.title=`${CONFIG.name} — Photographer`;
+    app.innerHTML = `<section id="work"><div class="bar"><h1>Selected work</h1>${sizeBar()}</div>${gridHTML(all())}</section>`;
+    hero(); wireGrid();
+  }
+}
+app.addEventListener('click',e=>{
+  const s = e.target.closest('[data-s]');
+  if(s){ size=s.dataset.s; store.set('pf-size',size); $('#grid').className='grid '+size; document.querySelectorAll('[data-s]').forEach(b=>b.setAttribute('aria-pressed',b===s)); return; }
+  const f = e.target.closest('figure'); if(f) openLB(+f.dataset.i);
+});
+app.addEventListener('keydown',e=>{ if(e.key==='Enter'&&e.target.matches('figure')) openLB(+e.target.dataset.i); });
+$('#top').addEventListener('click',e=>{e.preventDefault();scrollTo({top:0})});
+
+/* ---------- lightbox: photo is drawn on a canvas with a watermark burned in ---------- */
+const lb = $('#lb'), cv = $('#cv'), cx = cv.getContext('2d');
+function openLB(i){
+  idx = (i+shown.length)%shown.length; const p = shown[idx];
+  $('#cap').textContent = `${p.title}  ·  ${idx+1} / ${shown.length}`;
+  const im = new Image(); im.onload = () => {
+    const dpr = devicePixelRatio||1, maxW = innerWidth-32, maxH = innerHeight-130;
+    const k = Math.min(maxW/im.naturalWidth, maxH/im.naturalHeight, 1.5), w = Math.round(im.naturalWidth*k), h = Math.round(im.naturalHeight*k);
+    cv.width = w*dpr; cv.height = h*dpr; cv.style.width = w+'px'; cv.style.height = h+'px';
+    cx.drawImage(im,0,0,cv.width,cv.height);
+    if(CONFIG.watermark){
+      const fs = Math.max(14,cv.width/38); cx.font = `500 ${fs}px sans-serif`; cx.textBaseline='bottom'; cx.textAlign='right';
+      cx.fillStyle='rgba(0,0,0,.35)'; cx.fillText('© '+CONFIG.name, cv.width-fs*.7+2, cv.height-fs*.6+2);
+      cx.fillStyle='rgba(255,255,255,.7)'; cx.fillText('© '+CONFIG.name, cv.width-fs*.7, cv.height-fs*.6);
+      cx.save(); cx.rotate(-Math.PI/7); cx.font=`500 ${fs*.9}px sans-serif`; cx.fillStyle='rgba(255,255,255,.12)'; cx.textAlign='center';
+      for(let y=-cv.width;y<cv.height+cv.width;y+=fs*5) for(let x=-cv.width;x<cv.width*2;x+=fs*11) cx.fillText('© '+CONFIG.name,x,y);
+      cx.restore();
+    }
+  };
+  im.src = p.src;
+  if(!lb.open) lb.showModal();
+}
+lb.querySelector('.x').onclick = () => lb.close();
+lb.querySelector('.pv').onclick = () => openLB(idx-1);
+lb.querySelector('.nx').onclick = () => openLB(idx+1);
+addEventListener('keydown',e=>{ if(!lb.open) return; if(e.key==='ArrowLeft')openLB(idx-1); if(e.key==='ArrowRight')openLB(idx+1); });
+let sx=0; lb.addEventListener('touchstart',e=>sx=e.touches[0].clientX,{passive:true});
+lb.addEventListener('touchend',e=>{const d=e.changedTouches[0].clientX-sx; if(Math.abs(d)>50) openLB(idx+(d<0?1:-1));});
+
+/* ---------- deterrents (these slow people down; they cannot fully prevent copying) ---------- */
+['contextmenu','dragstart','copy','cut'].forEach(t=>document.addEventListener(t,e=>{ if(!e.target.closest?.('a')) e.preventDefault(); }));
+addEventListener('keydown',e=>{
+  const k=e.key.toLowerCase();
+  if((e.ctrlKey||e.metaKey)&&['s','p','u','c'].includes(k)) e.preventDefault();
+  if(e.key==='PrintScreen'){ try{navigator.clipboard.writeText('')}catch(_){} document.body.classList.add('veil'); setTimeout(()=>document.body.classList.remove('veil'),1500); }
+});
+if(CONFIG.veilOnBlur){
+  addEventListener('blur',()=>document.body.classList.add('veil'));
+  addEventListener('focus',()=>document.body.classList.remove('veil'));
+  document.addEventListener('visibilitychange',()=>document.body.classList.toggle('veil',document.hidden));
+}
+if(CONFIG.watermark){
+  const t = esc('© '+CONFIG.name);
+  const svg = `<svg xmlns='http://www.w3.org/2000/svg' width='300' height='200'><g transform='rotate(-24 150 100)' font-family='sans-serif' font-size='15' font-weight='500' text-anchor='middle'><text x='151' y='101' fill='#000' fill-opacity='.07'>${t}</text><text x='150' y='100' fill='#fff' fill-opacity='.16'>${t}</text></g></svg>`;
+  $('#wm').style.setProperty('--wm',`url("data:image/svg+xml,${encodeURIComponent(svg)}")`);
+}
+
+/* ---------- boot ---------- */
+(async function(){
+  $('#brand').textContent = CONFIG.name;
+  $('#copy').textContent = `${CONFIG.name} © ${new Date().getFullYear()}`;
+  if(CONFIG.instagram){ $('#ig').href='https://instagram.com/'+CONFIG.instagram; $('#ig').textContent='Instagram: @'+CONFIG.instagram; } else $('#ig').remove();
+  try{ albums = await fromGitHub(); } catch(_){ try{ albums = await fromManifest(); }catch(__){ albums = []; } }
+  addEventListener('hashchange',render);
+  render();
+})();
+</script>
+</body>
+</html>

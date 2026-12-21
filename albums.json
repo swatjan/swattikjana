@@ -1,0 +1,10 @@
+{
+  "albums": [
+    {
+      "name": "Samsergunj",
+      "photos": [
+        { "src": "photos/samsergunj/river-bank-at-dawn.jpg", "title": "River bank at dawn" }
+      ]
+    }
+  ]
+}
