@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Swattik Jana — Photographer</title>
-<meta name="description" content="Documentary photographer Swattik Jana: climate change, rural religious practice and everyday life.">
+<meta name="description" content="Documentary photographer Swattik Jana, West Bengal: river erosion, climate change, rural rituals and everyday life.">
 <meta name="robots" content="max-image-preview:none">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -58,12 +58,13 @@ section{padding:clamp(28px,4vw,56px) clamp(16px,2.5vw,32px)}
 
 /* info */
 .info{padding-top:120px;max-width:720px}
-.info.has-pf{max-width:1100px;display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(24px,5vw,72px);align-items:start}
+.info.has-pf{max-width:1100px;display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(24px,5vw,72px);align-items:stretch}
 body.inv{--bg:#111;--ink:#fff;--mute:#9b9b9b;--line:#2b2b2b}
 body.inv .wm{display:none}
 .info.has-pf .txt{align-self:stretch;display:flex;flex-direction:column;justify-content:space-between;gap:40px}
-.info .pf{display:block;width:100%;aspect-ratio:4/5;object-fit:cover;object-position:50% 30%;background:var(--line);pointer-events:none;-webkit-user-drag:none}
-@media(max-width:800px){.info.has-pf{grid-template-columns:1fr;padding-top:96px}.info.has-pf .txt{justify-content:flex-start}}
+.info .pfw{position:relative;min-height:480px;background:var(--line)}
+.info .pf{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 30%;pointer-events:none;-webkit-user-drag:none}
+@media(max-width:800px){.info.has-pf{grid-template-columns:1fr;padding-top:96px}.info .pfw{min-height:0;aspect-ratio:4/5}.info.has-pf .txt{justify-content:flex-start}}
 .info p{font-size:clamp(18px,2.2vw,26px);line-height:1.4;letter-spacing:-.01em;margin-bottom:28px}
 .info ul{list-style:none;padding:0}.info li{padding:14px 0;border-top:1px solid var(--line)}
 .info li a{border-bottom:1px solid var(--ink);user-select:text}
@@ -120,7 +121,7 @@ body.veil main,body.veil dialog{filter:blur(28px)}
 /* ---------- Edit your details here ---------- */
 const CONFIG = {
   name: "Swattik Jana",
-  bio: "I am a documentary photographer. My work follows three subjects: the lived effects of climate change on the communities facing it, the rituals and faith of rural religious life, and the everyday lives of ordinary people. I photograph what is happening as it is, with patience and respect for the people in front of the lens. To talk about a project or collaboration, get in touch.",
+  bio: "I am a documentary photographer working across West Bengal. My projects follow people living with a changing river and coast: the Ganga’s erosion in Murshidabad, the low tides of the Rupnarayan, and Ghoramara, a sinking island I have documented since 2022 and will keep returning to for years. Alongside this I photograph rural religious life, festivals and rituals, and working lives such as the salt-making trade of Tamluk. To talk about a project or collaboration, get in touch.",
   email: "swattikjana34@gmail.com",
   profilePhoto: "profile.jpg",   // file in the repo root (NOT inside photos/); leave "" to hide
   instagram: "swat_jan",              // your handle without @, e.g. "swattikjana"
@@ -214,7 +215,7 @@ function render(){
     app.innerHTML = `<section class="page-top"><div class="bar"><h1>${esc(a.name)}</h1>${sizeBar()}</div>${gridHTML(a.photos)}</section>`; wireGrid();
   } else if(page==='info'){ mark('info'); document.title=`Info — ${CONFIG.name}`;
     const pf = CONFIG.profilePhoto;
-    app.innerHTML = `<section class="info${pf?' has-pf':''}">${pf?`<img class="pf" src="${esc(pf)}" alt="Portrait of ${esc(CONFIG.name)}" draggable="false">`:''}<div class="txt"><p>${esc(CONFIG.bio)}</p><ul><li><a href="mailto:${esc(CONFIG.email)}">${esc(CONFIG.email)}</a></li>${CONFIG.instagram?`<li><a href="https://instagram.com/${esc(CONFIG.instagram)}" target="_blank" rel="noopener">Instagram @${esc(CONFIG.instagram)}</a></li>`:''}</ul></div></section>`;
+    app.innerHTML = `<section class="info${pf?' has-pf':''}">${pf?`<div class="pfw"><img class="pf" src="${esc(pf)}" alt="Portrait of ${esc(CONFIG.name)}" draggable="false"></div>`:''}<div class="txt"><p>${esc(CONFIG.bio)}</p><ul><li><a href="mailto:${esc(CONFIG.email)}">${esc(CONFIG.email)}</a></li>${CONFIG.instagram?`<li><a href="https://instagram.com/${esc(CONFIG.instagram)}" target="_blank" rel="noopener">Instagram @${esc(CONFIG.instagram)}</a></li>`:''}</ul></div></section>`;
   } else { mark('home'); document.title=`${CONFIG.name} — Photographer`;
     app.innerHTML = `<section id="work"><div class="bar"><h1>Selected work</h1>${sizeBar()}</div>${gridHTML(all())}</section>`;
     hero(); wireGrid();
