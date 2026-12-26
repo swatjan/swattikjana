@@ -58,13 +58,15 @@ section{padding:clamp(28px,4vw,56px) clamp(16px,2.5vw,32px)}
 
 /* info */
 .info{padding-top:120px;max-width:720px}
-.info.has-pf{max-width:1100px;display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(24px,5vw,72px);align-items:stretch}
+.info.has-pf{max-width:1200px;display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(24px,5vw,72px);align-items:start}
 body.inv{--bg:#111;--ink:#fff;--mute:#9b9b9b;--line:#2b2b2b}
 body.inv .wm{display:none}
-.info.has-pf .txt{align-self:stretch;display:flex;flex-direction:column;justify-content:space-between;gap:40px}
-.info .pfw{position:relative;min-height:480px;background:var(--line)}
+
+.info .pfw{position:sticky;top:96px;aspect-ratio:4/5;background:var(--line)}
+.info p+p{font-size:clamp(16px,1.2vw,18px);line-height:1.65;margin-bottom:20px;opacity:.88}
+.info ul{margin-top:36px}
 .info .pf{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 30%;pointer-events:none;-webkit-user-drag:none}
-@media(max-width:800px){.info.has-pf{grid-template-columns:1fr;padding-top:96px}.info .pfw{min-height:0;aspect-ratio:4/5}.info.has-pf .txt{justify-content:flex-start}}
+@media(max-width:800px){.info.has-pf{grid-template-columns:1fr;padding-top:96px}.info .pfw{position:relative;top:0}}
 .info p{font-size:clamp(18px,2.2vw,26px);line-height:1.4;letter-spacing:-.01em;margin-bottom:28px}
 .info ul{list-style:none;padding:0}.info li{padding:14px 0;border-top:1px solid var(--line)}
 .info li a{border-bottom:1px solid var(--ink);user-select:text}
@@ -121,7 +123,7 @@ body.veil main,body.veil dialog{filter:blur(28px)}
 /* ---------- Edit your details here ---------- */
 const CONFIG = {
   name: "Swattik Jana",
-  bio: "I am a documentary photographer working across West Bengal. My projects follow people living with a changing river and coast: the Ganga’s erosion in Murshidabad, the low tides of the Rupnarayan, and Ghoramara, a sinking island I have documented since 2022 and will keep returning to for years. Alongside this I photograph rural religious life, festivals and rituals, and working lives such as the salt-making trade of Tamluk. To talk about a project or collaboration, get in touch.",
+  bio: "I am a documentary photographer working across West Bengal. My work follows people living with a changing landscape, and the faith and rituals that shape rural life.\n\nMy climate work begins on the riverbanks. In Samsergunj, Murshidabad, erosion that began in 2020 has taken homes, temples, a school and orchards along the Ganga, and thousands of people have become climate refugees. On the Rupnarayan, falling water at low tide leaves passengers walking about a kilometre along the river, because boats cannot reach the far bank, just to get to Tamluk for work and markets. On Ghoramara, an island that has lost around three-quarters of its area in thirty years, I have been documenting daily life since 2022, and I expect to keep returning for the next ten to twenty years.\n\nAlongside this I photograph rural religious practice and everyday life: the vow of the Bhakta and the Gajan festival, the masked Gamira dance of South Dinajpur, the cockfights of Morog Lorai, and the salt-making trade of Tamluk and Hijli, which once met half of Bengal’s salt needs and survives today on a very small scale.\n\nMy method is simple: be present, return often, and listen to the people who live in the places I photograph.\n\nTo talk about a project or collaboration, get in touch.",
   email: "swattikjana34@gmail.com",
   profilePhoto: "profile.jpg",   // file in the repo root (NOT inside photos/); leave "" to hide
   instagram: "swat_jan",              // your handle without @, e.g. "swattikjana"
@@ -215,7 +217,7 @@ function render(){
     app.innerHTML = `<section class="page-top"><div class="bar"><h1>${esc(a.name)}</h1>${sizeBar()}</div>${gridHTML(a.photos)}</section>`; wireGrid();
   } else if(page==='info'){ mark('info'); document.title=`Info — ${CONFIG.name}`;
     const pf = CONFIG.profilePhoto;
-    app.innerHTML = `<section class="info${pf?' has-pf':''}">${pf?`<div class="pfw"><img class="pf" src="${esc(pf)}" alt="Portrait of ${esc(CONFIG.name)}" draggable="false"></div>`:''}<div class="txt"><p>${esc(CONFIG.bio)}</p><ul><li><a href="mailto:${esc(CONFIG.email)}">${esc(CONFIG.email)}</a></li>${CONFIG.instagram?`<li><a href="https://instagram.com/${esc(CONFIG.instagram)}" target="_blank" rel="noopener">Instagram @${esc(CONFIG.instagram)}</a></li>`:''}</ul></div></section>`;
+    app.innerHTML = `<section class="info${pf?' has-pf':''}">${pf?`<div class="pfw"><img class="pf" src="${esc(pf)}" alt="Portrait of ${esc(CONFIG.name)}" draggable="false"></div>`:''}<div class="txt">${CONFIG.bio.split(/\n\n/).map(t=>`<p>${esc(t)}</p>`).join('')}<ul><li><a href="mailto:${esc(CONFIG.email)}">${esc(CONFIG.email)}</a></li>${CONFIG.instagram?`<li><a href="https://instagram.com/${esc(CONFIG.instagram)}" target="_blank" rel="noopener">Instagram @${esc(CONFIG.instagram)}</a></li>`:''}</ul></div></section>`;
   } else { mark('home'); document.title=`${CONFIG.name} — Photographer`;
     app.innerHTML = `<section id="work"><div class="bar"><h1>Selected work</h1>${sizeBar()}</div>${gridHTML(all())}</section>`;
     hero(); wireGrid();
