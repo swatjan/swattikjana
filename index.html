@@ -146,15 +146,16 @@ function repoInfo(){
 const mk = (dir,file,album) => ({src:`${enc(dir)}/${encodeURIComponent(file)}`, title:pretty(file), album});
 async function fromGitHub(){
   const {u,r,b} = repoInfo(); if(!u||!r) throw 0;
-  const key = `pf:${u}/${r}`, hit = sessionStorage.getItem(key); if(hit) return JSON.parse(hit);
-  const get = async p => { const x = await fetch(`https://api.github.com/repos/${u}/${r}/contents/${p}${b?`?ref=${b}`:''}`); if(!x.ok) throw x.status; return x.json(); };
+  const key = `pf:${u}/${r}`;
+  try{ const o = JSON.parse(sessionStorage.getItem(key)||'null'); if(o && o.t && Date.now()-o.t < 60000) return o.d; }catch(_){}
+  const get = async p => { const x = await fetch(`https://api.github.com/repos/${u}/${r}/contents/${p}${b?`?ref=${b}`:''}`,{cache:'no-cache'}); if(!x.ok) throw x.status; return x.json(); };
   const root = await get(CONFIG.photosDir), out = [];
   const loose = root.filter(f=>f.type==='file'&&IMG.test(f.name));
   if(loose.length) out.push({name:'Selected', photos:loose.map(f=>mk(CONFIG.photosDir,f.name,'Selected'))});
   const dirs = root.filter(f=>f.type==='dir');
   const lists = await Promise.all(dirs.map(d=>get(`${CONFIG.photosDir}/${d.name}`)));
   dirs.forEach((d,i)=>{ const n=pretty(d.name), photos=lists[i].filter(f=>f.type==='file'&&IMG.test(f.name)).map(f=>mk(`${CONFIG.photosDir}/${d.name}`,f.name,n)); if(photos.length) out.push({name:n,photos}); });
-  sessionStorage.setItem(key, JSON.stringify(out)); return out;
+  try{ sessionStorage.setItem(key, JSON.stringify({t:Date.now(),d:out})); }catch(_){} return out;
 }
 async function fromManifest(){
   const d = await (await fetch('albums.json')).json();
