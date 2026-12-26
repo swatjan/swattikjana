@@ -13,12 +13,13 @@
 :root{--bg:#fff;--ink:#111;--mute:#7a7a7a;--line:#e4e4e4;--c:4;--font:'Hanken Grotesk','Helvetica Neue',Arial,sans-serif}
 *{box-sizing:border-box;margin:0}
 html{scroll-behavior:smooth}
-body{background:var(--bg);color:var(--ink);font:400 15px/1.5 var(--font);-webkit-font-smoothing:antialiased;-webkit-touch-callout:none;-webkit-user-select:none;user-select:none}
+body{display:flex;flex-direction:column;min-height:100vh;min-height:100dvh;transition:background .3s,color .3s;background:var(--bg);color:var(--ink);font:400 15px/1.5 var(--font);-webkit-font-smoothing:antialiased;-webkit-touch-callout:none;-webkit-user-select:none;user-select:none}
 a{color:inherit;text-decoration:none}
 button{all:unset;cursor:pointer}
 :focus-visible{outline:2px solid #e0321c;outline-offset:3px}
 
 /* nav sits over the hero, inverts against whatever is behind it */
+main{flex:1}
 nav{position:fixed;top:0;left:0;right:0;z-index:20;display:flex;justify-content:space-between;align-items:center;padding:22px clamp(16px,2.5vw,32px);color:#fff;mix-blend-mode:difference;font-weight:500;font-size:14px}
 nav .links{display:flex;gap:clamp(16px,3vw,36px)}
 nav a[aria-current=page]{border-bottom:1px solid currentColor}
@@ -58,10 +59,13 @@ section{padding:clamp(28px,4vw,56px) clamp(16px,2.5vw,32px)}
 /* info */
 .info{padding-top:120px;max-width:720px}
 .info.has-pf{max-width:1100px;display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(24px,5vw,72px);align-items:start}
-.info .pf{display:block;width:100%;aspect-ratio:4/5;object-fit:cover;object-position:50% 30%;background:#eee;pointer-events:none;-webkit-user-drag:none}
-@media(max-width:800px){.info.has-pf{grid-template-columns:1fr;padding-top:96px}}
+body.inv{--bg:#111;--ink:#fff;--mute:#9b9b9b;--line:#2b2b2b}
+body.inv .wm{display:none}
+.info.has-pf .txt{align-self:stretch;display:flex;flex-direction:column;justify-content:space-between;gap:40px}
+.info .pf{display:block;width:100%;aspect-ratio:4/5;object-fit:cover;object-position:50% 30%;background:var(--line);pointer-events:none;-webkit-user-drag:none}
+@media(max-width:800px){.info.has-pf{grid-template-columns:1fr;padding-top:96px}.info.has-pf .txt{justify-content:flex-start}}
 .info p{font-size:clamp(18px,2.2vw,26px);line-height:1.4;letter-spacing:-.01em;margin-bottom:28px}
-.info ul{list-style:none;padding:0}.info li{padding:12px 0;border-top:1px solid var(--line)}
+.info ul{list-style:none;padding:0}.info li{padding:14px 0;border-top:1px solid var(--line)}
 .info li a{border-bottom:1px solid var(--ink);user-select:text}
 
 .page-top{padding-top:96px}
@@ -199,6 +203,7 @@ function render(){
   document.querySelectorAll('nav a[data-r]').forEach(a=>a.removeAttribute('aria-current'));
   const mark = r => document.querySelector(`nav a[data-r=${r}]`)?.setAttribute('aria-current','page');
   window.scrollTo(0,0);
+  document.body.classList.toggle('inv', page==='info');
   if(!albums.length && page!=='info') return empty();
 
   if(page==='projects'){ mark('projects'); document.title=`Projects — ${CONFIG.name}`;
